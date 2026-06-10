@@ -1,0 +1,16 @@
+.git
+.gitignore
+.claude
+.codegraph
+node_modules
+__pycache__
+*.pyc
+*.pyo
+.env
+.vscode
+*.egg-info
+dist
+build
+models/*.bin
+models/*.gguf
+*.db

@@ -1,0 +1,38 @@
+{
+  "name": "ai-ide-builder-pack",
+  "displayName": "AI IDE Builder Extension Pack",
+  "description": "Curated AI extensions for agentic IDE workflows — code review, MCP tools, inline assistance",
+  "version": "1.0.0",
+  "publisher": "ai-ide-builder",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Extension Packs"
+  ],
+  "keywords": [
+    "ai",
+    "ide",
+    "agent",
+    "mcp",
+    "claude",
+    "code-review",
+    "inline-suggestions"
+  ],
+  "extensionPack": [
+    "anthropics.claude-code",
+    "GitHub.copilot",
+    "Continue.continue",
+    "ms-toolsai.jupyter",
+    "streetsidesoftware.code-spell-checker",
+    "eamodio.gitlens",
+    "ms-python.python",
+    "esbenp.prettier-vscode"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ai-ide-builder/ai-ide-builder"
+  },
+  "icon": "icon.png"
+}

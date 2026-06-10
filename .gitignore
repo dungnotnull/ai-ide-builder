@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+*.whl
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Node.js (VS Code extension)
+node_modules/
+upstream/vscode-scaffold/dist/
+upstream/vscode-scaffold/node_modules/
+*.vsix
+
+# HuggingFace model cache
+models/*.bin
+models/*.gguf
+models/*.safetensors
+models/*.onnx
+models/*/
+
+# Database
+*.db
+knowledge_hashes.db
+
+# Logs
+*.log
+
+# Docker
+docker/*.env
+
+# Claude Code
+.claude/
+
+# CodeGraph
+.codegraph/
+
+# Benchmarks
+benchmarks/
+
+# Temp
+*.tmp
+*.bak

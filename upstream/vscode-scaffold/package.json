@@ -1,0 +1,101 @@
+{
+  "name": "ai-ide-builder",
+  "displayName": "AI IDE Builder",
+  "description": "AI-native IDE extension with inline agent panel, MCP runtime, and CloakBrowser integration. Communicates with a Python FastAPI backend for code analysis, refactoring, security audits, and MCP tool orchestration.",
+  "version": "1.0.0",
+  "publisher": "ai-ide-builder",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Machine Learning",
+    "Debuggers",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "agent",
+    "mcp",
+    "code-review",
+    "refactor",
+    "inline-completion"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ai-ide-builder.reviewSelection",
+        "title": "AI IDE: Review Selection"
+      },
+      {
+        "command": "ai-ide-builder.explainSelection",
+        "title": "AI IDE: Explain Selection"
+      },
+      {
+        "command": "ai-ide-builder.refactorSelection",
+        "title": "AI IDE: Refactor Selection"
+      },
+      {
+        "command": "ai-ide-builder.securityAudit",
+        "title": "AI IDE: Security Audit"
+      },
+      {
+        "command": "ai-ide-builder.lookUpDocs",
+        "title": "AI IDE: Look Up Documentation"
+      }
+    ],
+    "configuration": {
+      "title": "AI IDE Builder",
+      "properties": {
+        "ai-ide-builder.agentBackendUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8765",
+          "description": "URL of the Python FastAPI agent backend"
+        },
+        "ai-ide-builder.mcpEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable MCP tool server integration"
+        },
+        "ai-ide-builder.streamingEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable WebSocket streaming for real-time token output"
+        },
+        "ai-ide-builder.defaultProvider": {
+          "type": "string",
+          "default": "claude",
+          "enum": ["claude", "openai", "ollama"],
+          "description": "Default LLM provider for analysis requests"
+        },
+        "ai-ide-builder.reviewOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically run code review on file save"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.95.0",
+    "@typescript-eslint/eslint-plugin": "^7.8.0",
+    "@typescript-eslint/parser": "^7.8.0",
+    "eslint": "^8.57.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.4.5",
+    "webpack": "^5.91.0",
+    "webpack-cli": "^5.1.4"
+  }
+}

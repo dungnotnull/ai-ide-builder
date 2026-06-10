@@ -1,0 +1,116 @@
+# ai-ide-builder Agent Configuration
+
+agent:
+  name: "ai-ide-builder"
+  version: "1.0.0"
+  description: "AI-native VS Code fork with MCP runtime, CloakBrowser integration, and Claude inline review"
+
+server:
+  host: "127.0.0.1"
+  port: 8765
+  workers: 1                    # Single worker — async handles concurrency
+  reload: false                 # Set true during development only
+
+llm:
+  provider_priority:
+    - "claude"
+    - "openai"
+    - "ollama"
+  claude:
+    model: "claude-opus-4-8"    # Long-context reasoning, multi-file analysis
+    fast_model: "claude-sonnet-4-6"  # Inline review (< 3s target)
+    max_tokens: 4096
+    timeout_seconds: 60
+  openai:
+    model: "gpt-4o"
+    max_tokens: 2048
+    timeout_seconds: 45
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "codellama"
+    max_tokens: 2048
+    timeout_seconds: 120
+  retry:
+    max_attempts: 3
+    base_delay_seconds: 1.5     # Exponential backoff base
+
+code_analyzer:
+  stream_actions:               # These actions stream tokens to VS Code ghost text
+    - "explain"
+    - "refactor"
+  max_file_lines: 2000          # Files larger than this get chunked
+  static_analysis_languages:
+    - "python"                  # AST analysis available; others use regex fallback
+  review_on_save: true
+
+mcp:
+  enabled: true
+  tool_approval_timeout_seconds: 60
+  builtin_tools:
+    - "read_file"
+    - "write_file"
+    - "run_terminal"
+    - "list_tools"
+  approval_required_by_default: true
+
+cloakbrowser:
+  enabled: true
+  cdp_port: 9222
+  fallback_to_playwright: true   # Use headless Playwright if CloakBrowser unavailable
+  navigation_timeout_ms: 15000
+  extraction_timeout_ms: 10000
+
+hf_models:
+  cache_dir: "./models"
+  lazy_load: true               # Download only when first requested
+  models:
+    code_summarization:
+      model_id: "Salesforce/codet5p-770m"
+      enabled: true
+    code_similarity:
+      model_id: "microsoft/codebert-base"
+      enabled: true
+    semantic_search:
+      model_id: "sentence-transformers/all-MiniLM-L6-v2"
+      enabled: true
+
+memory:
+  db_path: "agent/memory/memory.db"
+  max_history_per_session: 200
+  workspace_index_enabled: true
+
+knowledge_updater:
+  schedule: "weekly"            # "daily" | "weekly"
+  cron: "0 2 * * 0"            # Sunday 02:00
+  arxiv_categories:
+    - "cs.SE"
+    - "cs.PL"
+    - "cs.HC"
+  max_results_per_run: 10
+  min_relevance_score: 0.4
+  fast_moving_sources_schedule: "daily"
+  fast_moving_sources:
+    - "https://modelcontextprotocol.io/changelog"
+    - "https://code.visualstudio.com/blogs"
+
+extensions:
+  auto_install_pack: false      # Set true to auto-install extension pack on first run
+  default_pack:
+    - "anthropics.claude-code"
+    - "GitHub.copilot"
+    - "Continue.continue"
+    - "ms-toolsai.jupyter"
+    - "eamodio.gitlens"
+    - "ms-python.python"
+
+vscode_fork:
+  upstream_version: "1.95.3"
+  upstream_tag: "v1.95.3"
+  improvement_targets:
+    mcp_latency_ms: 200         # End-to-end MCP tool call latency target
+    review_response_ms: 3000    # Inline code review response time target
+    browser_extract_ms: 5000    # CloakBrowser page extraction target
+
+logging:
+  level: "INFO"                 # DEBUG | INFO | WARNING | ERROR
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"

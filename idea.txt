@@ -1,0 +1,1 @@
+Xây dựng custom AI IDE fork từ opensource như VScode, tùy chỉnh sao cho gọn nhẹ tốt cho AI agent hơn, cá nhân hóa hơn, liên kết trực tiếp với cloakbrowser để tương tác tiện hơn, giúp AI Agent dễ dàng làm việc hơn.
